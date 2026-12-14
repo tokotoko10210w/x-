@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEGO Catalog — სრული კატალოგი</title>
+<style>
+:root{--bg:#f5f6f8;--ink:#17191f;--muted:#6b7280;--line:#e5e7eb;--red:#e31d2b;--card:#fff;--shadow:0 8px 28px #1820330c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#17191f;color:white;padding:26px max(20px,calc((100vw - 1240px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:25px;font-weight:900;letter-spacing:-.8px}.brand span{color:#ffcc00}.sub{color:#c5c8d0;font-size:13px;margin-top:3px}
+main{max-width:1240px;margin:24px auto;padding:0 20px}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px;flex-wrap:wrap}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:0 0 7px}.hero p{color:var(--muted);margin:0}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-width:115px}.stat b{font-size:20px;display:block}.stat small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;box-shadow:var(--shadow)}
+.searchrow{display:flex;gap:9px;flex-wrap:wrap}.searchwrap{position:relative;flex:1;min-width:230px}.searchwrap input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:11px;font:inherit;outline:none}.searchwrap input:focus,select:focus,input:focus{border-color:#9ca3af}.searchicon{position:absolute;left:14px;top:12px;color:#7b8190}
+button,select,.price-input{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 13px;font:inherit;color:inherit}button{cursor:pointer;font-weight:650}.primary{background:var(--red);color:white;border-color:var(--red)}button:hover{filter:brightness(.97)}.filters{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px;margin-top:13px}.filters label{font-size:12px;color:var(--muted);display:block;margin:0 0 5px}.filters select,.filters input{width:100%}.pricepair{display:flex;gap:6px}.price-input{min-width:0;width:50%}
+.airow{display:flex;gap:9px;align-items:center;margin-top:12px;flex-wrap:wrap}.airow input{flex:1;min-width:210px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit}.hint{font-size:12px;color:var(--muted);margin-top:7px}.resultsbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 12px}.resultsbar strong{font-size:16px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:220px}.brick{height:150px;border-radius:11px;background:linear-gradient(135deg,#fff3c4,#ffe7e9);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px}.brick img{width:100%;height:100%;object-fit:contain;padding:8px}.brick .fallback{font-size:42px}.tagrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{background:#f1f2f4;border-radius:20px;padding:3px 8px;font-size:11px;color:#555}.stock{font-size:11px;color:#18834b}.stock.out{color:#c0392b}.product h3{font-size:14px;line-height:1.4;margin:10px 0 7px}.article{font-size:11px;color:var(--muted)}.price{font-weight:850;font-size:20px;margin-top:auto;padding-top:12px}.rrp{font-size:12px;color:var(--muted);text-decoration:line-through;margin-left:5px;font-weight:400}.details{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:5px}.empty{background:white;padding:40px;text-align:center;border:1px dashed #cbd0d8;border-radius:14px;color:var(--muted);grid-column:1/-1}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}.pager{display:flex;justify-content:center;gap:8px;margin:22px 0}.pager button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){main{padding:0 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:11px}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:95px}.stat b{font-size:17px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.searchrow button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🧱 LEGO<span> CATALOG</span></div><div class="sub">სრული პროდუქციის კატალოგი • ფასები ლარში</div></div><div style="font-size:12px;color:#c5c8d0">კატალოგი · ძებნა · ფილტრები</div></div></header>
+<main>
+<section class="hero"><div><h1>იპოვე შენი LEGO</h1><p>მოძებნე, გაფილტრე და დაათვალიერე სრული კატალოგი.</p></div><div class="stats"><div class="stat"><b id="totalStat">—</b><small>ნაკრები კატალოგში</small></div><div class="stat"><b id="themeStat">—</b><small>თემა</small></div></div></section>
+<section class="panel">
+ <div class="searchrow"><div class="searchwrap"><span class="searchicon">⌕</span><input id="search" placeholder="სერჩი: სახელი, ნომერი, თემა ან EAN…"></div><button id="clear">გასუფთავება</button></div>
+ <div class="airow"><input id="ai" placeholder="AI ფილტრი: მაგ. მაჩვენე 100 ლარამდე მანქანები"><button class="primary" id="aiBtn">✦ ჭკვიანი ფილტრი</button></div>
+ <div class="hint">ჭკვიანი ფილტრი ამოიცნობს ფასს, თემას, მარაგს და დახარისხების მოთხოვნებს. მუშაობს ამ კატალოგის მონაცემებზე.</div>
+ <div class="filters">
+  <div><label>თემა</label><select id="theme"><option value="">ყველა თემა</option></select></div>
+  <div><label>ფასის კატეგორია</label><select id="range"><option value="">ყველა ფასი</option><option value="0-50">0–50 ₾</option><option value="50-100">50–100 ₾</option><option value="100-250">100–250 ₾</option><option value="250-500">250–500 ₾</option><option value="500-1000">500–1,000 ₾</option><option value="1000+">1,000 ₾-ზე მეტი</option></select></div>
+  <div><label>ფასი (₾)</label><div class="pricepair"><input class="price-input" id="min" type="number" min="0" placeholder="დან"><input class="price-input" id="max" type="number" min="0" placeholder="მდე"></div></div>
+  <div><label>მარაგი</label><select id="stock"><option value="">ყველა</option><option value="yes">მარაგშია</option><option value="no">არ არის მარაგში</option></select></div>
+  <div><label>დახარისხება</label><select id="sort"><option value="default">ნაგულისხმევი</option><option value="low">ფასი: იაფიდან ძვირამდე</option><option value="high">ფასი: ძვირიდან იაფამდე</option><option value="name">სახელი: A–Z</option><option value="stock">მარაგის რაოდენობა</option></select></div>
+ </div>
+</section>
+<div class="resultsbar"><strong id="count">იტვირთება…</strong><span style="font-size:12px;color:#6b7280">ნაჩვენებია 40 პროდუქტი თითო გვერდზე</span></div>
+<section class="grid" id="grid"></section><div class="pager"><button id="prev">← წინა</button><span id="pageLabel" style="padding:10px;color:#6b7280"></span><button id="next">შემდეგი →</button></div>
+<div class="footer">მონაცემები აღებულია მოწოდებული LEGO Excel ფაილიდან. ფასები ნაჩვენებია Retail GEL სვეტიდან; თუ ის არ არის, გამოიყენება Online GEL ან RRP.</div>
+</main>
+<script>
+let all=[], filtered=[], page=0;const PAGE=40;
+const $=id=>document.getElementById(id);
+const norm=s=>(s??"").toString().toLocaleLowerCase("ka").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const price=p=>p.retail??p.online??p.rrp??null;
+const money=n=>n==null?"ფასი უცნობია":new Intl.NumberFormat("ka-GE",{maximumFractionDigits:2}).format(n)+" ₾";
+function imageFor(p){
+ const n=String(p.article||"").trim();
+ return n ? `https://cdn.rebrickable.com/media/sets/${encodeURIComponent(n)}-1.jpg` : "";
+}
+function imageFallback(img, article){
+ const n=String(article||"").trim();
+ if(!img.dataset.fallback && n){
+   img.dataset.fallback="brickset";
+   img.src=`https://images.brickset.com/sets/large/${encodeURIComponent(n)}-1.jpg`;
+   return;
+ }
+ img.onerror=null;
+ img.replaceWith(Object.assign(document.createElement("span"),{className:"fallback",textContent:"🧱"}));
+}
+function init(){
+ fetch("products.json").then(r=>r.json()).then(data=>{
+ all=data.filter(p=>p.name);$("totalStat").textContent=all.length.toLocaleString("ka-GE");
+ const themes=[...new Set(all.map(p=>p.theme).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ $("themeStat").textContent=themes.length;
+ themes.forEach(t=>{let o=document.createElement("option");o.value=t;o.textContent=t;$("theme").append(o)});
+ ["search","theme","range","min","max","stock","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",()=>{page=0;apply()}));
+ $("clear").onclick=()=>{["search","theme","range","min","max","stock"].forEach(id=>$(id).value="");$("sort").value="default";page=0;apply()};
+ $("aiBtn").onclick=smartFilter;$("ai").addEventListener("keydown",e=>{if(e.key==="Enter")smartFilter()});
+ $("prev").onclick=()=>{page=Math.max(0,page-1);render()};$("next").onclick=()=>{page++;render()};apply();
+ }).catch(()=>{$("grid").innerHTML='<div class="empty">ვერ ჩაიტვირთა products.json. გაუშვი საიტი ლოკალური სერვერით (ინსტრუქცია README-ში).</div>'});
+}
+function smartFilter(){
+ const q=norm($("ai").value);if(!q)return;
+ $("search").value="";$("theme").value="";$("range").value="";$("min").value="";$("max").value="";$("stock").value="";$("sort").value="default";
+ const nums=[...q.matchAll(/(\d+(?:[.,]\d+)?)/g)].map(m=>Number(m[1].replace(",",".")));
+ if(/იაფიდან|ყველაზე იაფ|cheapest|low price/.test(q))$("sort").value="low";
+ if(/ძვირიდან|ყველაზე ძვირ|ყველაზე ძვ|expensive/.test(q))$("sort").value="high";
+ if(/მარაგში|ხელმისაწვდომი|available|in stock/.test(q))$("stock").value="yes";
+ if(/არ არის მარაგში|ამოწურული|out of stock/.test(q))$("stock").value="no";
+ if(nums.length){
+   if(/მდე|ნაკლებ|ქვემოთ|under|less than|up to/.test(q))$("max").value=nums[0];
+   else if(/დან|მეტ|ზემოთ|over|more than/.test(q))$("min").value=nums[0];
+   else if(nums.length>1){$("min").value=Math.min(...nums);$("max").value=Math.max(...nums)}
+   else $("max").value=nums[0];
+ }
+ const rangeMap=[["0-50",/50/],["50-100",/100/],["100-250",/250/],["250-500",/500/],["500-1000",/1000/]];
+ if(!nums.length && /ფასი|ლარ|gel|₾/.test(q)){for(const [v,re] of rangeMap)if(re.test(q)){$("range").value=v;break}}
+ const themeOptions=[...$("theme").options].slice(1);
+ const found=themeOptions.find(o=>q.includes(norm(o.value)));
+ if(found)$("theme").value=found.value;
+ const terms=q.replace(/მაჩვენე|მაჩვენეთ|ყველა|ლეგო|lego|ფასი|ლარამდე|ლარზე|ლარიდან|ლარ|₾|იაფი|ძვირი|მარაგში|არის|არ|და|მდე|დან|ნაკლები|მეტი|ქვემოთ|ზემოთ/g," ").trim();
+ if(terms.length>1)$("search").value=terms;
+ page=0;apply();
+}
+function apply(){
+ const q=norm($("search").value),theme=$("theme").value,range=$("range").value,min=$("min").value===""?null:Number($("min").value),max=$("max").value===""?null:Number($("max").value),stock=$("stock").value;
+ filtered=all.filter(p=>{
+  const hay=norm([p.name,p.article,p.theme,p.ean].join(" "));
+  const pr=price(p);
+  if(q&&!hay.includes(q))return false;if(theme&&p.theme!==theme)return false;
+  if(range){let [a,b]=range.split("-").map(Number);if(range==="1000+"){if(pr==null||pr<1000)return false}else if(pr==null||pr<a||pr>b)return false}
+  if(min!=null&&(pr==null||pr<min))return false;if(max!=null&&(pr==null||pr>max))return false;
+  if(stock==="yes"&&!(p.quantity>0))return false;if(stock==="no"&&p.quantity>0)return false;return true;
+ });
+ const s=$("sort").value;if(s==="low")filtered.sort((a,b)=>(price(a)??Infinity)-(price(b)??Infinity));if(s==="high")filtered.sort((a,b)=>(price(b)??-1)-(price(a)??-1));if(s==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));if(s==="stock")filtered.sort((a,b)=>(b.quantity??0)-(a.quantity??0));
+ render();
+}
+function render(){
+ const start=page*PAGE,items=filtered.slice(start,start+PAGE);$("count").textContent=`ნაპოვნია ${filtered.length.toLocaleString("ka-GE")} LEGO`;
+ $("pageLabel").textContent=filtered.length?`${page+1} / ${Math.ceil(filtered.length/PAGE)}`:"0 / 0";
+ $("prev").disabled=page===0;$("next").disabled=start+PAGE>=filtered.length;
+ $("grid").innerHTML=items.length?items.map(p=>{
+ const pr=price(p),stock=p.quantity>0?`მარაგში: ${p.quantity}`:"არ არის მარაგში";
+ return `<article class="product"><div class="brick"><img loading="lazy" alt="${esc(p.name)}" src="${imageFor(p)}" onerror="imageFallback(this, '${esc(p.article||"")}')"></div><div class="tagrow"><span class="tag">${esc(p.theme||"LEGO")}</span><span class="stock ${p.quantity>0?"":"out"}">${stock}</span></div><h3>${esc(p.name)}</h3><div class="article">ნომერი: ${esc(p.article||"—")}${p.ean?" · EAN: "+esc(p.ean):""}</div><div class="price">${money(pr)} ${p.rrp&&pr&&p.rrp>pr?`<span class="rrp">${money(p.rrp)}</span>`:""}</div><div class="details">${p.launchDate?`<span>თარიღი: ${esc(p.launchDate)}</span>`:""}${p.online!=null?`<span>Online: ${money(p.online)}</span>`:""}</div></article>`;
+ }).join(""):'<div class="empty">შედეგი ვერ მოიძებნა. შეცვალე ძებნა ან ფილტრები.</div>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+init();
+</script>
+</body></html>
